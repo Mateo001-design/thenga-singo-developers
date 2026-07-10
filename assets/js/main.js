@@ -2,12 +2,6 @@
 (function () {
   "use strict";
 
-  var CONTACT = {
-    phone: "0814890252",
-    phoneIntl: "27814890252", // WhatsApp / tel international format
-    email: "mutshidzithenga001@gmail.com"
-  };
-
   /* ---------- Loader ---------- */
   window.addEventListener("load", function () {
     var loader = document.getElementById("loader");
@@ -124,36 +118,5 @@
         cookie.classList.remove("show");
       });
     }
-
-    /* ---------- Forms (quote & contact) ---------- */
-    document.querySelectorAll("form[data-mailform]").forEach(function (form) {
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var status = form.querySelector(".form-status");
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        var subject = encodeURIComponent(form.getAttribute("data-subject") || "Website enquiry");
-        var lines = [];
-        form.querySelectorAll("input, select, textarea").forEach(function (f) {
-          if (!f.name || f.type === "file") return;
-          var labelEl = form.querySelector('label[for="' + f.id + '"]');
-          var label = labelEl ? labelEl.textContent.replace("*", "").trim() : f.name;
-          lines.push(label + ": " + f.value);
-        });
-        var fileInput = form.querySelector('input[type="file"]');
-        if (fileInput && fileInput.files.length) {
-          lines.push("Attachment: " + fileInput.files[0].name + " (please attach manually)");
-        }
-        var body = encodeURIComponent(lines.join("\n"));
-        if (status) {
-          status.className = "form-status ok";
-          status.textContent = "Opening your email app to send this enquiry to Thenga Singo Developers. If nothing happens, email us at " + CONTACT.email + ".";
-        }
-        window.location.href = "mailto:" + CONTACT.email + "?subject=" + subject + "&body=" + body;
-        form.reset();
-      });
-    });
   });
 })();

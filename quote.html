@@ -51,7 +51,12 @@
   <section class="section">
     <div class="container form-wrap">
       <div class="form-card reveal">
-        <form data-mailform data-subject="Quote Request — Thenga Singo Developers" novalidate>
+        <form action="https://formsubmit.co/mutshidzithenga001@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New Quote Request — Thenga Singo Developers" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://thengasingodevelopers.co.za/thankyou.html" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-grid">
             <div class="field">
               <label for="q-name">Full Name <span class="req">*</span></label>
@@ -114,7 +119,7 @@
             <div class="field">
               <label for="q-plans">Upload Plans / Photos</label>
               <input id="q-plans" name="plans" type="file" accept="image/*,.pdf,.doc,.docx" />
-              <span class="hint">Optional — you'll attach the file in your email app.</span>
+              <span class="hint">Optional — attach plans or reference photos (max ~10&nbsp;MB).</span>
             </div>
             <div class="field full">
               <label for="q-desc">Project Description <span class="req">*</span></label>

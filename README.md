@@ -58,18 +58,33 @@ python3 -m http.server 8000
 Upload the entire folder to your hosting account's public web root (e.g. `public_html`) via cPanel /
 FTP. For the `thengasingodevelopers.co.za` domain, point the domain at your host and enable SSL.
 
+## Logo files (`assets/img/`)
+
+| File | Use |
+|------|-----|
+| `logo.jpeg` | Original full logo supplied by the client |
+| `logo-clean.png` | Cleaned-up lockup with a crisp, correctly-spelled tagline (use for letterheads, docs, social) |
+| `mark.png` | Cropped elephant-shield emblem used in the site header/footer & loader |
+| `favicon.png`, `apple-touch-icon.png` | Browser tab / mobile home-screen icons |
+
+## Forms — how submissions reach you
+
+Both the **Quote** (`quote.html`) and **Contact** (`contact.html`) forms are wired to
+[FormSubmit](https://formsubmit.co) and deliver straight to **mutshidzithenga001@gmail.com** — no
+API key or backend required.
+
+> **One-time activation:** the *first* time either form is submitted from the live domain,
+> FormSubmit emails that address an activation link. Click it once and every future submission
+> arrives automatically in the inbox.
+
+To change the destination address, update the `action="https://formsubmit.co/…"` attribute (and the
+`_subject` hidden field) in `quote.html` and `contact.html`. On success, visitors are redirected to
+`thankyou.html`.
+
 ## Customising
 
-- **Contact details / WhatsApp number:** update the `CONTACT` object in `assets/js/main.js` and the
-  `tel:` / `wa.me` / `mailto:` links in the HTML.
-- **Company logo:** replace `assets/img/logo.jpeg` and `assets/img/mark.png`.
+- **Contact details / WhatsApp number:** update the `tel:` / `wa.me` / `mailto:` links in the HTML
+  and the FormSubmit `action` addresses.
+- **Company logo:** replace the files in `assets/img/` listed above.
 - **Projects:** swap the placeholder cards in `projects.html` (and the "Featured Projects" section of
   `index.html`) for real project photos.
-- **Forms:** currently open the visitor's email app pre-filled. To receive submissions automatically,
-  connect the forms to a service such as Formspree or a backend endpoint.
-
-## Form handling note
-
-The quote and contact forms use a `mailto:` fallback so the site works on plain static hosting with
-zero setup. For a fully automated inbox, wire the `<form data-mailform>` elements to a form backend
-(Formspree, Web3Forms, Netlify Forms, or your own script).

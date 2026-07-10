@@ -69,7 +69,12 @@
       <div class="form-card reveal d2">
         <h3 style="margin-bottom:6px">Send Us a Message</h3>
         <p style="color:var(--text-soft);margin-bottom:22px;font-size:.95rem">Fill in the form and we'll get back to you as soon as possible.</p>
-        <form data-mailform data-subject="Website Enquiry — Thenga Singo Developers" novalidate>
+        <form action="https://formsubmit.co/mutshidzithenga001@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Website Enquiry — Thenga Singo Developers" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://thengasingodevelopers.co.za/thankyou.html" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-grid">
             <div class="field">
               <label for="c-name">Full Name <span class="req">*</span></label>
